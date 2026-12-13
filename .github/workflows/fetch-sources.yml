@@ -1,7 +1,7 @@
 name: Fetch sources
 # Lets the scheduled Claude tasks read official pages their own sessions cannot open (fatf-gafi.org, state.gov on
 # some days). A task starts this with:
-#   gh api -X POST repos/andrzej-dot/paragon-country-check-data/actions/workflows/fetch-sources.yml/dispatches -f ref=main -f "inputs[urls]=URL1 URL2"
+#   gh api -X POST repos/Paragon-Philanthropy-Inc/paragon-country-check-data/actions/workflows/fetch-sources.yml/dispatches -f ref=main -f "inputs[urls]=URL1 URL2"
 # then downloads the "pages" artifact. Page text is kept for one day only and is never committed: the repository is
 # public and some sources (FATF) reserve their rights. The log shows only how each page was read and its length.
 on:

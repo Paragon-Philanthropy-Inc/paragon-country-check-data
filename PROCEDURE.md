@@ -48,7 +48,7 @@ So that nothing that needs Andrzej depends on someone reading a run summary:
 
 ## Reading sources a task's own session cannot open (added 2 Nov 2026)
 Some official sites refuse the scheduled tasks' sessions (fatf-gafi.org always; state.gov at times; dfat.gov.au refuses servers entirely). Do not stop, and do not ask Andrzej to run a check:
-- **FATF and the State Department**: start the "Fetch sources" workflow (`gh api -X POST repos/andrzej-dot/paragon-country-check-data/actions/workflows/fetch-sources.yml/dispatches -f ref=main -f "inputs[urls]=URL1 URL2"`), wait for the run to finish, download its `pages` artifact and read the page text. The same pages pass the word-for-word quote check, which opens them in a browser too.
+- **FATF and the State Department**: start the "Fetch sources" workflow (`gh api -X POST repos/Paragon-Philanthropy-Inc/paragon-country-check-data/actions/workflows/fetch-sources.yml/dispatches -f ref=main -f "inputs[urls]=URL1 URL2"`), wait for the run to finish, download its `pages` artifact and read the page text. The same pages pass the word-for-word quote check, which opens them in a browser too.
 - **Australia**: dfat.gov.au cannot be read by any server, so new or ended Australian sanctions frameworks are confirmed against the Federal Register of Legislation (https://www.legislation.gov.au), where the regulations that make them are published; quote and cite the legislation page. The dfat.gov.au framework pages stay as the page's links. If the register cannot confirm a change, hold the pull request and create a Notion task.
 
 ## Changes to the system itself
