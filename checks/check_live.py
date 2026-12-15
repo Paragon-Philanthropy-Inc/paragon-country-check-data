@@ -31,18 +31,35 @@ def embedded(html):
             if depth == 0: return json.loads(html[i:j + 1])
     return None
 
+def describe(resp, html):
+    """One line on what a request received: enough to tell the real page from a challenge, error or maintenance page."""
+    title = re.search(r"<title[^>]*>(.*?)</title>", html, re.S | re.I)
+    marks = [k for k in ("ppcc-data", "data-ppcc", "PPCC_DATA", "captcha", "challenge", "cf-", "wordfence", "maintenance", "litespeed")
+             if k.lower() in html.lower()]
+    return (f"HTTP {resp.status}, {len(html)} characters, final address {resp.geturl()}, "
+            f"title {(title.group(1).strip()[:80] if title else 'none')!r}, contains {marks or 'none of the known markers'}, "
+            f"cache header {resp.headers.get('x-litespeed-cache') or resp.headers.get('cf-cache-status') or 'none'}")
+
 def main():
     want = json.load(open("country-check-data.json", encoding="utf-8"))
     # Read up to three times a minute apart: while the site is saving a fresh copy of the data, a single request can
     # briefly see none (observed 25 Nov 2026 during a manual refresh). Only a page that stays without data is an error.
     import time
+    seen = []
     for attempt in range(3):
-        html = urllib.request.urlopen(urllib.request.Request(f"{PAGE}?v={random.randint(1, 10**9)}", headers={"User-Agent": UA}), timeout=60).read().decode("utf-8", "ignore")
+        resp = urllib.request.urlopen(urllib.request.Request(f"{PAGE}?v={random.randint(1, 10**9)}", headers={"User-Agent": UA}), timeout=60)
+        html = resp.read().decode("utf-8", "ignore")
         got = embedded(html)
+        seen.append(describe(resp, html))
         if got is not None and got.get("meta", {}).get("page") == want.get("meta", {}).get("page"): break
         if attempt < 2: time.sleep(60)
     if got is None:
-        print("ERROR: the live page carries no Country Check data (window.PPCC_DATA missing); visitors see only the built-in fallback."); return 1
+        # Five such alerts between 28 Nov and 15 Dec 2026 each cleared on its own, and the script kept nothing of what
+        # it received, so a real outage could not be told apart from a bot-protection page served only to GitHub's
+        # servers (added 15 Dec 2026, SE-168). Print what each attempt got so the issue names the cause.
+        print("ERROR: the live page carries no Country Check data (window.PPCC_DATA missing); visitors see only the built-in fallback.")
+        for i, line in enumerate(seen, 1): print(f"  attempt {i}: {line}")
+        return 1
     diffs = [p for p in PARTS if got.get(p) != want.get(p)]
     if (got.get("meta") or {}).get("page") != (want.get("meta") or {}).get("page"): diffs.append("meta.page (dates and as-of text)")
     if not diffs:
