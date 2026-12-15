@@ -1,0 +1,19 @@
+name: FATF tables download test
+# Can GitHub's servers download FATF's two ratings spreadsheets? If yes, the monthly FATF ratings check can move off
+# Andrzej's Mac (added 15 Dec 2026, session SE-168). Runs on pull requests that touch the test, and by hand.
+on:
+  workflow_dispatch:
+  pull_request:
+    paths: [".github/workflows/fatf-tables.yml", "checks/fatf_tables.py"]
+permissions:
+  contents: read
+jobs:
+  download:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install playwright==1.48.0 openpyxl && python -m playwright install --with-deps chromium
+      - run: python checks/fatf_tables.py

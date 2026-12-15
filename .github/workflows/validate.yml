@@ -6,7 +6,6 @@ on:
     branches: [main]
   schedule:
     - cron: "17 14 * * 1"   # weekly drift check on the published file (Monday, about 7am Pacific)
-    - cron: "43 16 * * *"   # daily: the live page serves the file on main (check_live.py), about 8:43am Pacific
   workflow_dispatch:
 permissions:
   contents: read
@@ -14,8 +13,9 @@ permissions:
   pull-requests: read
 jobs:
   live:
-    # Daily: the public page serves the data on main (added 24 Nov 2026, audit SE-94).
-    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '43 16 * * *')
+    # The public page serves the data on main (added 24 Nov 2026, audit SE-94). By hand only since 15 Dec 2026:
+    # the Watchdog workflow runs the same check every 30 minutes and raises the alert (session SE-168).
+    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4

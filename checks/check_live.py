@@ -3,9 +3,9 @@
 The website copies country-check-data.json from this repository every six hours. If that copy stops (a failed fetch,
 a cache that will not clear, a snippet switched off), the page keeps showing older data and nothing else would notice.
 This script reads the live page as a visitor's browser receives it and compares the data embedded in it with the file
-on main. Run daily by the "Validate data" workflow:
+on main. Run every 30 minutes by the Watchdog workflow (checks/watchdog.py, since 15 Dec 2026), and by hand:
   python checks/check_live.py
-Exit code 1 when the page's data differs from main and main's last change is more than 12 hours old (time enough for
+Exit code 2 when the site serves this server something other than the page (bot protection). Exit code 1 when the page's data differs from main and main's last change is more than 12 hours old (time enough for
 two sync cycles), or when the page carries no data at all.
 """
 import datetime as dt, json, re, subprocess, sys, urllib.request, random
@@ -45,14 +45,23 @@ def main():
     # Read up to three times a minute apart: while the site is saving a fresh copy of the data, a single request can
     # briefly see none (observed 25 Nov 2026 during a manual refresh). Only a page that stays without data is an error.
     import time
-    seen = []
+    seen, real = [], []
     for attempt in range(3):
         resp = urllib.request.urlopen(urllib.request.Request(f"{PAGE}?v={random.randint(1, 10**9)}", headers={"User-Agent": UA}), timeout=60)
         html = resp.read().decode("utf-8", "ignore")
         got = embedded(html)
         seen.append(describe(resp, html))
+        real.append("data-ppcc" in html)  # the page's own markup, present even when its data is missing
         if got is not None and got.get("meta", {}).get("page") == want.get("meta", {}).get("page"): break
         if attempt < 2: time.sleep(60)
+    if got is None and not any(real):
+        # Every attempt got some other page, not the Country Check page. On 18 Dec 2026 (issue #87) this was the web
+        # host's bot-protection screen ("One moment, please...") served to GitHub's servers while visitors saw the
+        # real page. That says nothing about the page, so it is reported apart, with exit code 2 (session SE-168).
+        print("BLOCKED: the site served this server a page that is not the Country Check page (most likely its bot "
+              "protection); visitors are not affected, but this check cannot see the page.")
+        for i, line in enumerate(seen, 1): print(f"  attempt {i}: {line}")
+        return 2
     if got is None:
         # Five such alerts between 28 Nov and 15 Dec 2026 each cleared on its own, and the script kept nothing of what
         # it received, so a real outage could not be told apart from a bot-protection page served only to GitHub's
