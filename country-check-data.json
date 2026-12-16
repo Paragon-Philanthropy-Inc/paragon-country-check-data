@@ -20,34 +20,34 @@
    "asof": {
     "cpi": "World Bank release of 25 September 2026",
     "fatf": "As of the October 2026 FATF Plenary",
-    "fto": "Designations current through 15 December 2026; presence based on the State Department's Country Reports on Terrorism 2024 (published 2026) and later designation statements",
-    "sanc": "Checked 15 December 2026"
+    "fto": "Designations current through 16 December 2026; presence based on the State Department's Country Reports on Terrorism 2024 (published 2026) and later designation statements",
+    "sanc": "Checked 16 December 2026"
    },
    "layers": {
     "cpi": {
-     "checked": "2026-12-15",
+     "checked": "2026-12-16",
      "when": "World Bank, Worldwide Governance Indicators, 2025 data"
     },
     "fatf": {
-     "checked": "2026-12-15",
+     "checked": "2026-12-16",
      "when": "FATF Plenary, 28 to 30 October 2026"
     },
     "fto": {
-     "checked": "2026-12-15",
-     "when": "current through 15 December 2026"
+     "checked": "2026-12-16",
+     "when": "current through 16 December 2026"
     },
     "sanc": {
-     "checked": "2026-12-15",
-     "when": "checked 15 December 2026"
+     "checked": "2026-12-16",
+     "when": "checked 16 December 2026"
     }
    },
    "text": {
-    "cpi_src": "accessed 15 December 2026",
+    "cpi_src": "accessed 16 December 2026",
     "fatf_cite": "October 2026",
     "fatf_src": "as of the FATF Plenary of 28 to 30 October 2026",
     "fatf_key": "October 2026 Plenary",
-    "fto_src": "current through 15 December 2026",
-    "sanc_src": "Checked 15 December 2026"
+    "fto_src": "current through 16 December 2026",
+    "sanc_src": "Checked 16 December 2026"
    }
   },
   "next_events": [
