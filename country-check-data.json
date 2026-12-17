@@ -2,12 +2,12 @@
  "meta": {
   "schema_version": 1,
   "description": "Master data for Country Check (paragonphilanthropy.com/country-indicators/). Edit only through an approved pull request.",
-  "updated": "2026-12-03",
+  "updated": "2026-12-17",
   "as_of": {
    "cpi": "World Bank release of 25 September 2026 (2025 data)",
    "fatf": "FATF Plenary, 28 to 30 October 2026",
    "fto_presence_source": "State Department Country Reports on Terrorism 2024 (published 2026)",
-   "fatf_evaluations": "FATF consolidated tables: 2013 Methodology updated 24 August 2026; 2022 Methodology updated 25 September 2026; United States from its mutual evaluation report published 1 December 2026"
+   "fatf_evaluations": "FATF consolidated tables: 2013 Methodology updated 24 August 2026; 2022 Methodology updated 25 September 2026; United States from its mutual evaluation report published 1 December 2026; Mexico from its mutual evaluation report published 16 December 2026"
   },
   "counts": {
    "countries": 211,
@@ -3814,9 +3814,9 @@
    "ESAAMLG"
   ],
   "Mexico": [
-   "2018-01",
-   "2023-05",
-   "FATF"
+   "2026-12",
+   "2026-12",
+   "FATF/GAFILAT"
   ],
   "Moldova": [
    "2019-07",
