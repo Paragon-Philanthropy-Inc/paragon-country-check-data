@@ -1,0 +1,114 @@
+[
+ {
+  "url": "https://api.worldbank.org/v2/sources?format=json&per_page=200",
+  "ok": true,
+  "bytes": 13048,
+  "sha256": "e4c4cc48b7b705e51b562b66cd9e6da2ca84ed76bb8857a9e3f862ece38f2852",
+  "via": "live",
+  "at": "2026-12-21T16:03:36+00:00"
+ },
+ {
+  "url": "https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html",
+  "ok": false,
+  "bytes": 0,
+  "sha256": "",
+  "via": "FAILED",
+  "at": "2026-12-21T16:03:50+00:00"
+ },
+ {
+  "url": "https://www.federalregister.gov/api/v1/documents.json?per_page=20&conditions%5Bterm%5D=%22Foreign+Terrorist+Organization%22&conditions%5Bagencies%5D%5B%5D=state-department&order=newest",
+  "ok": true,
+  "bytes": 24346,
+  "sha256": "cd823fe46bde075cc6eae95bf6a48d0296b1f3dcf7a2ca4d738aacbd0f5046f9",
+  "via": "live",
+  "at": "2026-12-21T16:03:50+00:00"
+ },
+ {
+  "url": "https://www.federalregister.gov/api/v1/public-inspection-documents/current.json",
+  "ok": true,
+  "bytes": 185517,
+  "sha256": "e1c204fe79436f11f5295e26f61a7803042c72dbe0b089b65328dde9ff0cf2eb",
+  "via": "live",
+  "at": "2026-12-21T16:03:51+00:00"
+ },
+ {
+  "url": "https://www.state.gov/foreign-terrorist-organizations",
+  "ok": true,
+  "bytes": 31474,
+  "sha256": "9b0840305449cdbd84979d1539e528d3a478a5a075abb95858f664318b63d805",
+  "via": "live",
+  "at": "2026-12-21T16:03:51+00:00"
+ },
+ {
+  "url": "https://ofac.treasury.gov/sanctions-programs-and-country-information",
+  "ok": true,
+  "bytes": 5323,
+  "sha256": "b622a5449fc6e22b936649e1ae1f7bf60d4cb6664b21d8c3b16ffb6bb72116aa",
+  "via": "live",
+  "at": "2026-12-21T16:03:51+00:00"
+ },
+ {
+  "url": "https://www.sanctionsmap.eu/api/v1/regime",
+  "ok": true,
+  "bytes": 390747,
+  "sha256": "87ca74ba28e235491fd505abbbddc64f6688d8b583685051a52f22b659ddd883",
+  "via": "live",
+  "at": "2026-12-21T16:03:52+00:00"
+ },
+ {
+  "url": "https://main.un.org/securitycouncil/en/sanctions/information",
+  "ok": true,
+  "bytes": 47638,
+  "sha256": "cfa670bb802839ecce29438765bb83a3549924a03f4600951f2aaedaaf2c5c02",
+  "via": "live",
+  "at": "2026-12-21T16:03:52+00:00"
+ },
+ {
+  "url": "https://www.gov.uk/government/collections/uk-sanctions-regimes-under-the-sanctions-act",
+  "ok": true,
+  "bytes": 35751,
+  "sha256": "25065ac862b0168ce71ec31519800fedc49c5b7b7935d59ef9ee60442d7dafe8",
+  "via": "live",
+  "at": "2026-12-21T16:03:53+00:00"
+ },
+ {
+  "url": "https://www.international.gc.ca/world-monde/international_relations-relations_internationales/sanctions/current-actuelles.aspx?lang=eng",
+  "ok": true,
+  "bytes": 6836,
+  "sha256": "2ca2b37bb4341d27dce68e2e07339dc67a3249c89f2d22c8a7861899c15d302a",
+  "via": "live",
+  "at": "2026-12-21T16:03:54+00:00"
+ },
+ {
+  "url": "https://www.seco.admin.ch/de/sanktionsverordnungen",
+  "ok": true,
+  "bytes": 4752,
+  "sha256": "ef69b281be6db9b67dd1d30613b7a867ea31744312bec385e2320c52c261e564",
+  "via": "live",
+  "at": "2026-12-21T16:03:55+00:00"
+ },
+ {
+  "url": "https://www.legislation.gov.au/F2011L02673/latest/versions",
+  "ok": true,
+  "bytes": 6340,
+  "sha256": "0b1f7748dfb99bfc32a4a9e1dd3be0147f62f514cdf0180b39e6f36f4a02f14a",
+  "via": "live",
+  "at": "2026-12-21T16:03:56+00:00"
+ },
+ {
+  "url": "https://www.fatf-gafi.org/en/countries/black-and-grey-lists.html",
+  "ok": true,
+  "bytes": 2689,
+  "sha256": "6b705d620cafe3ffbdc5ccc352db024a418185e706cbc6351df948739902aafc",
+  "via": "Fetch sources run 50841258887",
+  "at": "2026-12-21T16:05:03+00:00"
+ },
+ {
+  "url": "https://www.fatf-gafi.org/en/publications.html",
+  "ok": true,
+  "bytes": 6661,
+  "sha256": "132881f1739f638c7e3985bcb0f400d31ddac39d9e0bff4a0b22a8f5b87ad752",
+  "via": "Fetch sources run 50841258887",
+  "at": "2026-12-21T16:05:03+00:00"
+ }
+]
