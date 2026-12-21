@@ -2,7 +2,7 @@
  "meta": {
   "schema_version": 1,
   "description": "Master data for Country Check (paragonphilanthropy.com/country-indicators/). Edit only through an approved pull request.",
-  "updated": "2026-12-17",
+  "updated": "2026-12-21",
   "as_of": {
    "cpi": "World Bank release of 25 September 2026 (2025 data)",
    "fatf": "FATF Plenary, 28 to 30 October 2026",
@@ -13,7 +13,7 @@
    "countries": 211,
    "fatf_black": 3,
    "fatf_grey": 18,
-   "fto_groups": 101
+   "fto_groups": 102
   },
   "page": {
    "_note": "Text and dates shown on the page. 'checked' is the date the layer was last confirmed current against its source; the page marks a layer 'being updated' once checked is older than the page's maximum age for that layer (cpi 400, fatf 150, fto 35, sanc 35 days). Change only through the update procedure; never move 'checked' forward without having checked that layer's sources. 'text' holds the dated phrases in the page's source notes and map key; keep them consistent with 'layers' and 'asof'.",
@@ -3215,7 +3215,8 @@
   "Jaysh al-Adl (formerly Jundallah)": [],
   "Liberation Tigers of Tamil Eelam (LTTE)": [],
   "Palestine Liberation Front (PLF)": [],
-  "Los Lorenzanas": []
+  "Los Lorenzanas": [],
+  "Maniac Murder Cult": []
  },
  "fatf_evaluations": {
   "Albania": [
