@@ -3,7 +3,7 @@
 The website copies country-check-data.json from this repository every six hours. If that copy stops (a failed fetch,
 a cache that will not clear, a snippet switched off), the page keeps showing older data and nothing else would notice.
 This script reads the live page as a visitor's browser receives it and compares the data embedded in it with the file
-on main. Run every 30 minutes by the Watchdog workflow (checks/watchdog.py, since 15 Dec 2026), and by hand:
+on main. Run by the Watchdog workflow (checks/watchdog.py, since 15 Dec 2026), and by hand:
   python checks/check_live.py
 Exit code 2 when the site serves this server something other than the page (bot protection). Exit code 1 when the page's data differs from main and main's last change is more than 12 hours old (time enough for
 two sync cycles), or when the page carries no data at all.

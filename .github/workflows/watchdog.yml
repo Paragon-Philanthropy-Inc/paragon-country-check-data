@@ -1,7 +1,7 @@
 name: Watchdog
-# Every 30 minutes, on GitHub's servers (needs neither Claude nor Andrzej's Mac): the live page, the daily tasks'
-# run-log entries, view ages and the monthly FATF check. A problem seen twice in a row opens a "Country Check alert"
-# issue, which GitHub emails to everyone watching the repository. Added 15 Dec 2026 (session SE-168); replaces the
+# Asked for every 30 minutes, though GitHub in practice starts it every 3 to 10 hours; on GitHub's servers (needs neither Claude nor Andrzej's Mac): the live page, the daily tasks'
+# run-log entries, view ages and the monthly FATF check. A problem still there 15 minutes later opens a "Country
+# Check alert" issue that mentions andrzej-dot and paragon-philanthropy, so GitHub emails both. Added 15 Dec 2026 (session SE-168); replaces the
 # daily live-page job in "Validate data". Rules: checks/watchdog.py.
 on:
   schedule:
@@ -15,8 +15,8 @@ concurrency:
   cancel-in-progress: false
 jobs:
   watch:
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
+    runs-on: ubuntu-24.04
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
