@@ -14,9 +14,9 @@ permissions:
 jobs:
   live:
     # The public page serves the data on main (added 24 Nov 2026, audit SE-94). By hand only since 15 Dec 2026:
-    # the Watchdog workflow runs the same check every 30 minutes and raises the alert (session SE-168).
+    # the Watchdog workflow runs the same check and raises the alert (session SE-168).
     if: github.event_name == 'workflow_dispatch'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
@@ -35,7 +35,7 @@ jobs:
     # Every FTO presence pair still rests on its recorded source and quote (added 24 Nov 2026, audit SE-94).
     # Runs on every pull request and weekly.
     if: github.event_name == 'pull_request' || github.event_name == 'workflow_dispatch' || (github.event_name == 'schedule' && github.event.schedule == '17 14 * * 1')
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -52,7 +52,7 @@ jobs:
               body: "checks/check_basis.py could not find a recorded quote in its official source. The State Department may have changed or removed the passage a country's FTO presence rests on. Run: " + context.serverUrl + "/" + context.repo.owner + "/" + context.repo.repo + "/actions/runs/" + context.runId,
               labels: ["held"]});
   schema:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,7 +62,7 @@ jobs:
     # Code checks against the official lists themselves (UK, Canada, Australia, UN, EU, Federal Register,
     # EU Sanctions Map, World Bank, OpenSanctions, links). Errors block the merge.
     if: github.event_name != 'schedule' || github.event.schedule == '17 14 * * 1'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
@@ -99,7 +99,7 @@ jobs:
     # comment and every verdict is "confirmed" with a quote that code finds word for word in the source.
     # The verifier adds the label "verifier-done" after commenting, which re-runs this check.
     if: github.event_name == 'pull_request'
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
         with: {fetch-depth: 0}
