@@ -1,0 +1,14 @@
+[
+ {
+  "path": "countries.Somalia.usn",
+  "new": "Includes a prohibition on any payment or transfer of funds to Somalia from or through the United States, or by U.S. persons wherever located (Executive Order of 30 December 2026), unless the payment is exempt or authorized by the Treasury Department or an OFAC license.",
+  "url": "https://www.whitehouse.gov/presidential-actions/2026/12/addressing-threats-to-the-united-states-posed-by-the-situation-in-somalia/",
+  "quote": "Any payment or transfer of funds, directly or indirectly, to Somalia from or through the United States, or by a United States person, wherever located, is prohibited."
+ },
+ {
+  "path": "countries.Somalia.usn",
+  "new": "Includes a prohibition on any payment or transfer of funds to Somalia from or through the United States, or by U.S. persons wherever located (Executive Order of 30 December 2026), unless the payment is exempt or authorized by the Treasury Department or an OFAC license.",
+  "url": "https://ofac.treasury.gov/recent-actions/20261230",
+  "quote": "“Addressing Threats to the United States Posed by the Situation in Somalia.” Additionally, the United States Department of the Treasury’s Office of Foreign Assets Control (OFAC) is issuing Somalia General License"
+ }
+]
