@@ -2,7 +2,7 @@
  "meta": {
   "schema_version": 1,
   "description": "Master data for Country Check (paragonphilanthropy.com/country-indicators/). Edit only through an approved pull request.",
-  "updated": "2026-12-21",
+  "updated": "2026-12-31",
   "as_of": {
    "cpi": "World Bank release of 25 September 2026 (2025 data)",
    "fatf": "FATF Plenary, 28 to 30 October 2026",
@@ -2243,6 +2243,7 @@
      "https://ofac.treasury.gov/sanctions-programs-and-country-information/somalia-sanctions"
     ]
    ],
+   "usn": "Includes a prohibition on any payment or transfer of funds to Somalia from or through the United States, or by U.S. persons wherever located (Executive Order of 30 December 2026), unless the payment is exempt or authorized by the Treasury Department or an OFAC license.",
    "eu": [
     [
      "Restrictive measures in view of the situation in Somalia",
